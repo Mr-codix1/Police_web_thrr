@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>المسمى الميداني | الأمن العام</title>
+  <!-- Google Fonts (Tajawal for Arabic) -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5 RTL -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      font-family: 'Tajawal', sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #f8fbff 0%, #eef5ff 100%);
+      min-height: 100vh;
+      padding-bottom: 80px;
+    }
+    .header {
+      background: #0d47a1;
+      color: white;
+      padding: 1.3rem 0;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(13, 71, 161, 0.2);
+    }
+    .card {
+      border-radius: 16px !important;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+      border: none;
+      margin-bottom: 1.5rem;
+      transition: transform 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+    }
+    .step-title {
+      font-weight: 700;
+      color: #0d47a1;
+      margin: 1.2rem 0 0.8rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid #e3f2fd;
+    }
+    .btn-rank {
+      font-weight: 600;
+      padding: 0.8rem 1.5rem;
+      font-size: 1.1rem;
+      border-radius: 12px;
+    }
+    .result-display {
+      background: #0d47a1;
+      color: white;
+      font-size: 1.6rem;
+      font-weight: 700;
+      padding: 1.4rem;
+      border-radius: 16px;
+      text-align: center;
+      margin: 1.8rem 0;
+      letter-spacing: 0.5px;
+      direction: ltr;
+      font-family: 'Courier New', monospace;
+    }
+    .btn-copy {
+      background: #2e7d32;
+      border: none;
+      padding: 0.9rem 2rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+    }
+    .btn-copy:hover {
+      background: #1b5e20;
+      transform: scale(1.03);
+      box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+    }
+    .btn-copy:active {
+      transform: scale(0.98);
+    }
+    .copy-alert {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #4caf50;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      z-index: 1000;
+      opacity: 0;
+      transform: translateX(100%);
+      transition: all 0.4s ease;
+    }
+    .copy-alert.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    footer {
+      background: #0d47a1;
+      color: #bbdefb;
+      text-align: center;
+      padding: 1rem 0;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .select-label {
+      font-weight: 600;
+      margin-top: 0.6rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1><i class="fas fa-shield-alt me-2"></i> المسمى الميداني</h1>
+    <p class="mb-0">قطاع الأمن العام — وزارة الداخلية</p>
+  </div>
+
+  <div class="container mt-4">
+
+    <!-- الخطوة 1: الكود + شرطة عسكرية -->
+    <div class="card p-4">
+      <h5 class="step-title"><i class="fas fa-user me-2"></i> بياناتك الأساسية</h5>
+      <div class="row g-3">
+        <div class="col-12 col-md-7">
+          <label class="form-label"><i class="fas fa-hashtag me-2"></i> الكود الشخصي</label>
+          <input type="text" id="personalCode" class="form-control form-control-lg" placeholder="مثل: P-505" value="P-505">
+        </div>
+        <div class="col-12 col-md-5 d-flex align-items-end">
+          <div class="form-check form-switch mt-3">
+            <input class="form-check-input" type="checkbox" id="isMilitaryPolice" style="width: 2.2rem; height: 1.2rem;">
+            <label class="form-check-label form-label" for="isMilitaryPolice">
+              <i class="fas fa-military-rank me-2"></i> شرطة عسكرية؟
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- الخطوة 2: تحديد الرتبة -->
+    <div class="card p-4">
+      <h5 class="step-title"><i class="fas fa-layer-group me-2"></i> حدد رتبتك</h5>
+      <div class="d-flex flex-wrap gap-3 justify-content-center">
+        <button type="button" class="btn btn-outline-primary btn-rank" id="btnFard">
+          <i class="fas fa-user me-2"></i> فرد
+        </button>
+        <button type="button" class="btn btn-outline-primary btn-rank" id="btnOfficer">
+          <i class="fas fa-user-tie me-2"></i> ضابط
+        </button>
+      </div>
+    </div>
+
+    <!-- قسم الفرد -->
+    <div id="sectionFard" class="hidden">
+      <div class="card p-4">
+        <h5 class="step-title"><i class="fas fa-clipboard-list me-2"></i> اختر المسمى (للفُرد)</h5>
+
+        <div class="row g-3">
+          <!-- ساندي وبوليتو -->
+          <div class="col-12">
+            <div class="card bg-light-subtle p-3">
+              <h6 class="mb-3 text-primary"><i class="fas fa-building me-2"></i> وحدات ساندي وبوليتو</h6>
+              <div class="row g-3">
+                <div class="col-6">
+                  <label class="select-label">سين (10–29)</label>
+                  <select id="sinFard" class="form-select form-select-lg">
+                    <option value="">— اختر —</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label class="select-label">باء (10–19)</label>
+                  <select id="baFard" class="form-select form-select-lg">
+                    <option value="">— اختر —</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- لوس -->
+          <div class="col-12">
+            <div class="card bg-light-subtle p-3">
+              <h6 class="mb-3 text-success"><i class="fas fa-network-wired me-2"></i> وحدات لوس</h6>
+              <div class="row g-3">
+                <div class="col-12">
+                  <label class="select-label">جيم (10–59)</label>
+                  <select id="jimFard" class="form-select form-select-lg">
+                    <option value="">— اختر —</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- أمن الطرق -->
+          <div class="col-12">
+            <div class="card bg-light-subtle p-3">
+              <h6 class="mb-3 text-info"><i class="fas fa-road me-2"></i> قطاع أمن الطرق</h6>
+              <div class="row g-3">
+                <div class="col-6">
+                  <label class="select-label">عين (10–40)</label>
+                  <select id="aynFard" class="form-select form-select-lg">
+                    <option value="">— اختر —</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label class="select-label">سير (10–50)</label>
+                  <select id="seerFard" class="form-select form-select-lg">
+                    <option value="">— اختر —</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- قسم الضابط -->
+    <div id="sectionOfficer" class="hidden">
+      <div class="card p-4">
+        <h5 class="step-title"><i class="fas fa-clipboard-list me-2"></i> اختر المسمى (للضباط)</h5>
+
+        <div class="row g-3">
+          <!-- ساندي وبوليتو -->
+          <div class="col-12">
+            <div class="card bg-light-subtle p-3">
+              <h6 class="mb-3 text-primary"><i class="fas fa-building me-2"></i> وحدات ساندي وبوليتو</h6>
+              <div class="row g-3">
+                <div class="col-6">
+                  <label class="select-label">المسمى</label>
+                  <select id="sandPoliOfficer" class="form-select form-select-lg">
+                    <option value="">— اختر —</option>
+                    <option value="غرب">غرب</option>
+                    <option value="جنوب">جنوب</option>
+                    <option value="سهم">سهم</option>
+                    <option value="درع">درع</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label class="select-label">الرقم (1–10)</label>
+                  <select id="numSandPoli" class="form-select form-select-lg">
+                    <option value="">— اختر —</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- لوس -->
+          <div class="col-12">
+            <div class="card bg-light-subtle p-3">
+              <h6 class="mb-3 text-success"><i class="fas fa-network-wired me-2"></i> وحدات لوس</h6>
+              <div class="row g-3">
+                <div class="col-6">
+                  <label class="select-label">المسمى</label>
+                  <select id="losOfficer" class="form-select form-select-lg">
+                    <option value="">— اختر —</option>
+                    <option value="شمال">شمال</option>
+                    <option value="شرق">شرق</option>
+                    <option value="سهم">سهم</option>
+                    <option value="درع">درع</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label class="select-label">الرقم (1–10)</label>
+                  <select id="numLos" class="form-select form-select-lg">
+                    <option value="">— اختر —</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- أمن الطرق -->
+          <div class="col-12">
+            <div class="card bg-light-subtle p-3">
+              <h6 class="mb-3 text-info"><i class="fas fa-road me-2"></i> قطاع أمن الطرق</h6>
+              <div class="row g-3">
+                <div class="col-6">
+                  <label class="select-label">المسمى</label>
+                  <select id="roadsOfficer" class="form-select form-select-lg">
+                    <option value="">— اختر —</option>
+                    <option value="ساهر">ساهر</option>
+                    <option value="شهاب">شهاب</option>
+                    <option value="أمان">أمان</option>
+                    <option value="رمح">رمح</option>
+                    <option value="سيف">سيف</option>
+                    <option value="صقر">صقر</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label class="select-label">الرقم (1–10)</label>
+                  <select id="numRoads" class="form-select form-select-lg">
+                    <option value="">— اختر —</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- زر التوليد -->
+    <div class="text-center my-4">
+      <button id="generateBtn" class="btn btn-primary btn-lg px-5 py-3">
+        <i class="fas fa-sync-alt me-2"></i> توليد المسمى
+      </button>
+    </div>
+
+    <!-- مربع النتيجة -->
+    <div class="result-display">
+      <span id="resultText">P-505 | (ش.ع) 5 درع</span>
+    </div>
+
+    <!-- زر النسخ -->
+    <div class="text-center">
+      <button id="copyBtn" class="btn btn-copy">
+        <i class="fas fa-copy me-2"></i> نسخ النتيجة
+      </button>
+    </div>
+
+  </div>
+
+  <!-- تنبيه النسخ -->
+  <div id="copyAlert" class="copy-alert">
+    <i class="fas fa-check-circle me-2"></i> تم النسخ بنجاح!
+  </div>
+
+  <!-- التذييل -->
+  <footer>
+    <p class="mb-0">© 2025 — جميع الحقوق محفوظة | تصميم وتطوير: <strong>عمر الحماد</strong></p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // دالة توليد قائمة أرقام
+    const makeRange = (start, end) => Array.from({length: end - start + 1}, (_, i) => start + i);
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // ملء القوائم
+      const fill = (id, arr) => {
+        const el = document.getElementById(id);
+        arr.forEach(n => {
+          const opt = document.createElement('option');
+          opt.value = n;
+          opt.textContent = n;
+          el.appendChild(opt);
+        });
+      };
+
+      fill('sinFard', makeRange(10, 29));
+      fill('baFard', makeRange(10, 19));
+      fill('jimFard', makeRange(10, 59));
+      fill('aynFard', makeRange(10, 40));
+      fill('seerFard', makeRange(10, 50));
+      const nums1to10 = makeRange(1, 10);
+      fill('numSandPoli', nums1to10);
+      fill('numLos', nums1to10);
+      fill('numRoads', nums1to10);
+
+      // أزرار الرتبة
+      document.getElementById('btnFard').onclick = () => {
+        document.getElementById('sectionFard').classList.remove('hidden');
+        document.getElementById('sectionOfficer').classList.add('hidden');
+      };
+      document.getElementById('btnOfficer').onclick = () => {
+        document.getElementById('sectionOfficer').classList.remove('hidden');
+        document.getElementById('sectionFard').classList.add('hidden');
+      };
+
+      // توليد المسمى
+      document.getElementById('generateBtn').onclick = generateResult;
+      document.getElementById('copyBtn').onclick = copyResult;
+    });
+
+    function generateResult() {
+      const code = (document.getElementById('personalCode').value || 'P-000').trim();
+      const isMP = document.getElementById('isMilitaryPolice').checked;
+
+      let prefix = isMP ? '(ش.ع) ' : '';
+
+      let number = '', name = '';
+
+      // --- الفرد ---
+      if (!document.getElementById('sectionFard').classList.contains('hidden')) {
+        const sin = document.getElementById('sinFard').value;
+        const ba = document.getElementById('baFard').value;
+        const jim = document.getElementById('jimFard').value;
+        const ayn = document.getElementById('aynFard').value;
+        const seer = document.getElementById('seerFard').value;
+
+        if (sin) { number = sin; name = 'سين'; }
+        else if (ba) { number = ba; name = 'باء'; }
+        else if (jim) { number = jim; name = 'جيم'; }
+        else if (ayn) { number = ayn; name = 'عين'; }
+        else if (seer) { number = seer; name = 'سير'; }
+        else { alert('⚠️ يرجى اختيار مسمى صالح.'); return; }
+
+      // --- الضابط ---
+      } else {
+        const sandPoli = document.getElementById('sandPoliOfficer').value;
+        const nSP = document.getElementById('numSandPoli').value;
+        const los = document.getElementById('losOfficer').value;
+        const nL = document.getElementById('numLos').value;
+        const roads = document.getElementById('roadsOfficer').value;
+        const nR = document.getElementById('numRoads').value;
+
+        if (sandPoli && nSP) { number = nSP; name = sandPoli; }
+        else if (los && nL) { number = nL; name = los; }
+        else if (roads && nR) { number = nR; name = roads; }
+        else { alert('⚠️ يرجى اختيار مسمى ورقم.'); return; }
+      }
+
+      // التنسيق الجديد: "P-505 | (ش.ع) 5 درع"
+      const result = `${code} | ${prefix}${number} ${name}`;
+      document.getElementById('resultText').textContent = result;
+    }
+
+    function copyResult() {
+      const text = document.getElementById('resultText').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const alert = document.getElementById('copyAlert');
+        alert.classList.add('show');
+        setTimeout(() => alert.classList.remove('show'), 2000);
+      }).catch(() => {
+        alert('عذرًا، فشل النسخ. يُرجى التحديث أو استخدام متصفح حديث.');
+      });
+    }
+  </script>
+</body>
+</html>
